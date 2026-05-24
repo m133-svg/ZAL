@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ліцей «Еліент» — Запоріжжя</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0d1b2a;
+      --navy-mid: #1a2e44;
+      --gold: #c9a84c;
+      --gold-light: #e8c97c;
+      --cream: #f8f4ee;
+      --cream-dark: #ede8de;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --border: rgba(201,168,76,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      height: 72px;
+      background: rgba(13,27,42,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: height 0.3s;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 40px; height: 40px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+    .nav-logo-text small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex; gap: 0.25rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.75rem;
+      border-radius: 2px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); background: rgba(201,168,76,0.08); }
+    .nav-links a.active { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      font-weight: 500 !important;
+      padding: 0.45rem 1.1rem !important;
+      border-radius: 2px !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; padding: 6px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); transition: 0.3s; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 72px;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 5rem;
+      position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow-line {
+      width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-eyebrow span {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+      font-weight: 400;
+    }
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 2.5rem;
+      letter-spacing: 0.04em;
+    }
+    .hero-desc {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-stats {
+      display: flex; gap: 3rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.68rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+    .hero-visual {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-img-wrap {
+      position: absolute; inset: 0;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.4;
+      filter: saturate(0.3);
+    }
+    .hero-visual-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--navy) 0%, transparent 50%);
+    }
+    .hero-quote {
+      position: relative; z-index: 1;
+      padding: 3rem;
+      text-align: center;
+      max-width: 420px;
+    }
+    .hero-quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+    .hero-quote-author {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .hero-badge {
+      position: absolute; top: 3rem; right: 3rem;
+      width: 90px; height: 90px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      z-index: 2;
+    }
+    .hero-badge-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .hero-badge-label {
+      font-size: 0.5rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.1rem;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { scroll-margin-top: 72px; }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    .section-title.light { color: var(--white); }
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 1rem auto 0;
+      line-height: 1.8;
+    }
+    .section-desc.light { color: rgba(255,255,255,0.6); }
+
+    /* ── NEWS ── */
+    #news {
+      padding: 7rem 5rem;
+      background: var(--cream);
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2px;
+      background: var(--cream-dark);
+    }
+    .news-card {
+      background: var(--white);
+      padding: 2.5rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .news-card:hover { background: #fafaf8; }
+    .news-card:hover .news-arrow { transform: translateX(4px); }
+    .news-card:first-child {
+      grid-row: span 2;
+      background: var(--navy);
+    }
+    .news-card:first-child .news-category { color: var(--gold); border-color: rgba(201,168,76,0.3); }
+    .news-card:first-child .news-headline { color: var(--white); font-size: 1.7rem; }
+    .news-card:first-child .news-excerpt { color: rgba(255,255,255,0.55); }
+    .news-card:first-child .news-meta { color: rgba(255,255,255,0.35); }
+    .news-card:first-child .news-arrow { color: var(--gold); }
+    .news-card:first-child:hover { background: var(--navy-mid); }
+    .news-category {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      align-self: flex-start;
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+    }
+    .news-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+    .news-excerpt {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .news-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+    .news-meta {
+      font-size: 0.68rem;
+      color: #9ca3af;
+      letter-spacing: 0.05em;
+    }
+    .news-arrow {
+      font-size: 1.2rem;
+      color: var(--gold);
+      transition: transform 0.2s;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 600px;
+      background: var(--navy);
+    }
+    .about-visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 500px;
+    }
+    .about-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.5;
+      filter: saturate(0.2);
+    }
+    .about-visual-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, var(--navy) 100%);
+    }
+    .about-visual-accent {
+      position: absolute;
+      bottom: 2rem; left: 2rem;
+      display: flex; gap: 1rem;
+    }
+    .about-accent-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 1rem 1.25rem;
+      text-align: center;
+    }
+    .about-accent-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .about-accent-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.25rem;
+    }
+    .about-content {
+      padding: 6rem 5rem 6rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-text {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.9;
+      margin-bottom: 2.5rem;
+    }
+    .about-highlights {
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .about-highlight {
+      display: flex; gap: 1rem;
+      align-items: flex-start;
+    }
+    .about-highlight-icon {
+      width: 32px; height: 32px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+    }
+    .about-highlight-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+    .about-highlight-text strong {
+      display: block;
+      color: var(--white);
+      font-weight: 500;
+      margin-bottom: 0.15rem;
+    }
+
+    /* ── PROGRAMS ── */
+    #programs {
+      padding: 7rem 5rem;
+      background: var(--cream-dark);
+    }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .program-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-top: 3px solid var(--border);
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .program-card::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .program-card:hover::before { transform: scaleX(1); }
+    .program-card:hover { transform: translateY(-4px); }
+    .program-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300;
+      color: var(--cream-dark);
+      line-height: 1;
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+    .program-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+    .program-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .program-tag {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.1rem;
+    }
+
+    /* ── ADMISSION ── */
+    #admission {
+      padding: 7rem 5rem;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .admission-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+    .admission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative; z-index: 1;
+    }
+    .admission-text .section-header { text-align: left; margin-bottom: 2rem; }
+    .admission-text .section-eyebrow { justify-content: flex-start; }
+    .admission-text .section-eyebrow::before { display: none; }
+    .admission-steps {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .admission-step {
+      display: flex; gap: 1.25rem;
+    }
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 300;
+      color: var(--gold);
+      width: 28px; flex-shrink: 0; line-height: 1;
+    }
+    .step-body {}
+    .step-title {
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .step-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+    .admission-schedule {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 2.5rem;
+    }
+    .schedule-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .schedule-period {
+      display: inline-block;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      padding: 0.35rem 0.8rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    .schedule-table th {
+      text-align: left;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .schedule-table td {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.7);
+    }
+    .schedule-table td:last-child { color: var(--gold-light); }
+    .schedule-contact {
+      margin-top: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .contact-line {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .contact-line a { color: var(--gold-light); text-decoration: none; }
+    .contact-line a:hover { color: var(--gold); }
+
+    /* ── GALLERY ── */
+    #gallery {
+      padding: 7rem 5rem;
+      background: var(--cream);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 6px;
+      margin-top: 3rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      background: var(--navy-mid);
+    }
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s, opacity 0.5s;
+      opacity: 0.75;
+      filter: saturate(0.5);
+    }
+    .gallery-item:hover img { transform: scale(1.05); opacity: 0.9; filter: saturate(0.8); }
+    .gallery-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1rem;
+      background: linear-gradient(transparent, rgba(13,27,42,0.8));
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+    .gallery-item:hover .gallery-label { transform: translateY(0); }
+
+    /* ── CONTACTS ── */
+    #contact {
+      padding: 7rem 5rem;
+      background: var(--cream-dark);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+    .contact-block { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-group {}
+    .contact-group-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+      font-weight: 400;
+    }
+    .contact-group-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+    .contact-group-value a { color: var(--navy); text-decoration: none; }
+    .contact-group-value a:hover { color: var(--gold); }
+    .contact-hours {}
+    .hours-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.83rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      color: var(--text);
+    }
+    .hours-row .day { color: var(--muted); }
+    .hours-row .time { font-weight: 400; }
+    .contact-map-placeholder {
+      background: var(--navy);
+      min-height: 350px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-grid-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    .map-pin {
+      position: relative; z-index: 1;
+      font-size: 2.5rem;
+    }
+    .map-address {
+      position: relative; z-index: 1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .map-address small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 0.5rem;
+    }
+    .map-link {
+      position: relative; z-index: 1;
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.1rem;
+      transition: color 0.2s;
+    }
+    .map-link:hover { color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 4rem 5rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .footer-logo-mark {
+      width: 44px; height: 44px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600;
+      color: var(--navy); flex-shrink: 0;
+    }
+    .footer-brand-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400;
+      color: var(--white);
+      line-height: 1.35;
+    }
+    .footer-brand-text small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-top: 0.2rem;
+    }
+    .footer-tagline {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 1rem;
+      line-height: 1.6;
+      max-width: 320px;
+    }
+    .footer-links-group {
+      display: flex; gap: 4rem;
+    }
+    .footer-links-col h4 {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+    .footer-links-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links-col a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links-col a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.04em;
+    }
+    .footer-social { display: flex; gap: 0.75rem; }
+    .footer-social a {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── ANNOUNCEMENT BANNER ── */
+    .announcement {
+      background: var(--gold);
+      padding: 0.6rem 5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+      position: sticky; top: 72px; z-index: 90;
+    }
+    .ann-text {
+      font-size: 0.78rem;
+      color: var(--navy);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .ann-text strong { font-weight: 600; }
+    .ann-link {
+      font-size: 0.72rem;
+      color: var(--navy);
+      font-weight: 500;
+      text-decoration: underline;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ann-close {
+      background: none; border: none; cursor: pointer;
+      color: var(--navy); font-size: 1rem; line-height: 1;
+      flex-shrink: 0; opacity: 0.6;
+    }
+    .ann-close:hover { opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 0 2rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #home { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-content { padding: 4rem 2.5rem; }
+      #news, #programs, #admission, #gallery, #contact, footer { padding-left: 2.5rem; padding-right: 2.5rem; }
+      .news-grid { grid-template-columns: 1fr 1fr; }
+      .news-card:first-child { grid-row: auto; grid-column: span 2; }
+      .programs-grid { grid-template-columns: 1fr 1fr; }
+      #about { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .about-content { padding: 4rem 2.5rem; }
+      .admission-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: span 2; height: 250px; }
+      .gallery-item { height: 180px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-links-group { gap: 2rem; flex-wrap: wrap; }
+      .announcement { padding-left: 2.5rem; padding-right: 2.5rem; }
+    }
+
+    @media (max-width: 640px) {
+      .news-grid { grid-template-columns: 1fr; }
+      .news-card:first-child { grid-column: auto; }
+      .programs-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow { animation: fadeUp 0.6s ease 0.1s both; }
+    .hero-title { animation: fadeUp 0.6s ease 0.25s both; }
+    .hero-subtitle { animation: fadeUp 0.6s ease 0.35s both; }
+    .hero-desc { animation: fadeUp 0.6s ease 0.45s both; }
+    .hero-actions { animation: fadeUp 0.6s ease 0.55s both; }
+    .hero-stats { animation: fadeUp 0.6s ease 0.65s both; }
+
+    /* Mobile nav overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0; bottom: 0;
+      background: rgba(13,27,42,0.98);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0;
+      transition: color 0.2s;
+    }
+    .mobile-nav a:hover { color: var(--gold-light); }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BANNER -->
+<div class="announcement" id="annBanner">
+  <span class="ann-text">
+    <strong>Прийом до 1-го класу 2026–2027 н.р.</strong> — триває з 01.05 по 29.05.2026
+    (пн, ср 08:00–13:00 · вт 15:00–18:00 · каб. 111)
+  </span>
+  <a class="ann-link" href="https://docs.google.com/document/d/1A09gcI-5IdcYVTzo-QlWMFi7v48ZbFVF/edit?usp=sharing" target="_blank">Подати заяву →</a>
+  <button class="ann-close" onclick="document.getElementById('annBanner').style.display='none'">✕</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#home">
+    <div class="nav-logo-mark">Е</div>
+    <div class="nav-logo-text">
+      Ліцей «Еліент»
+      <small>Запоріжжя · з 1993 р.</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Головна</a></li>
+    <li><a href="#news">Новини</a></li>
+    <li><a href="#about">Про ліцей</a></li>
+    <li><a href="#programs">Напрями</a></li>
+    <li><a href="#admission">Вступ</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#contact">Контакти</a></li>
+    <li><a href="#admission" class="nav-cta">Вступити</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="toggleMobileNav()">Головна</a>
+  <a href="#news" onclick="toggleMobileNav()">Новини</a>
+  <a href="#about" onclick="toggleMobileNav()">Про ліцей</a>
+  <a href="#programs" onclick="toggleMobileNav()">Напрями</a>
+  <a href="#admission" onclick="toggleMobileNav()">Вступ</a>
+  <a href="#gallery" onclick="toggleMobileNav()">Галерея</a>
+  <a href="#contact" onclick="toggleMobileNav()">Контакти</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Ліцей академічного рівня · Запоріжжя</span>
+    </div>
+    <h1 class="hero-title">
+      Ліцей<br><em>«Еліент»</em>
+    </h1>
+    <p class="hero-subtitle">Місто Запоріжжя · Україна</p>
+    <p class="hero-desc">
+      Заклад загальної середньої освіти, де інтелект, творчість і характер 
+      формуються у сприятливому академічному середовищі. 
+      Понад 30 років підготовки видатних особистостей.
+    </p>
+    <div class="hero-actions">
+      <a href="#admission" class="btn-primary">→ Вступити до ліцею</a>
+      <a href="#about" class="btn-secondary">Дізнатись більше</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">30+</div>
+        <div class="hero-stat-label">Років роботи</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">1678</div>
+        <div class="hero-stat-label">Номер закладу</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Академічний рівень</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&auto=format&fit=crop&q=80" alt="Ліцей Еліент" />
+    </div>
+    <div class="hero-visual-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-year">1993</div>
+      <div class="hero-badge-label">заснований</div>
+    </div>
+    <div class="hero-quote">
+      <p class="hero-quote-text">«Знання — це сила, що відкриває двері майбутнього»</p>
+      <p class="hero-quote-author">Ліцей «Еліент» · Запоріжжя</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="section-header">
+    <div class="section-eyebrow">Актуально</div>
+    <h2 class="section-title">Новини та події ліцею</h2>
+    <p class="section-desc">Слідкуйте за найважливішими подіями та досягненнями нашої спільноти</p>
+  </div>
+  <div class="news-grid">
+    <a class="news-card" href="https://docs.google.com/document/d/1A09gcI-5IdcYVTzo-QlWMFi7v48ZbFVF/edit?usp=sharing" target="_blank">
+      <span class="news-category">Вступна кампанія</span>
+      <h3 class="news-headline">Прийом до 1-го класу 2026–2027 навчального року</h3>
+      <p class="news-excerpt">Прийом заяв розпочато з 01.05.2026 по 29.05.2026. Документи приймаються у кабінеті 111 щопонеділка, середи та п'ятниці з 08:00 до 13:00, у вівторок — з 15:00 до 18:00.</p>
+      <div class="news-footer">
+        <span class="news-meta">01.05.2026</span>
+        <span class="news-arrow">→</span>
+      </div>
+    </a>
+    <a class="news-card" href="https://photos.app.goo.gl/heJuLioicgEHCQ3BA" target="_blank">
+      <span class="news-category">Свято</span>
+      <h3 class="news-headline">День вишиванки — єдність у різноманітності</h3>
+      <p class="news-excerpt">Ліцей відзначив День вишиванки яскравим святом, що об'єднало учнів, вчителів та батьків навколо українських традицій і культурної спадщини.</p>
+      <div class="news-footer">
+        <span class="news-meta">21.05.2026</span>
+        <span class="news-arrow">→</span>
+      </div>
+    </a>
+    <a class="news-card" href="https://photos.google.com/u/2/album/AF1QipPL-Noifu573m8vDVAN0Ed0j7xX1nnAAOkfzZSC" target="_blank">
+      <span class="news-category">Захід</span>
+      <h3 class="news-headline">Флешмоб «Хвиля квітів» — вшанування пам'яті</h3>
+      <p class="news-excerpt">Ліцеїсти долучились до флешмобу, присвяченого вшануванню пам'яті загиблих захисників України.</p>
+      <div class="news-footer">
+        <span class="news-meta">08.05.2026</span>
+        <span class="news-arrow">→</span>
+      </div>
+    </a>
+    <a class="news-card" href="http://elint.com.ua/other/arhivnews.html" target="_blank">
+      <span class="news-category">Безпека</span>
+      <h3 class="news-headline">Урок «101 порада з безпеки для дітей, батьків та вчителів»</h3>
+      <p class="news-excerpt">Проведено серію навчальних занять з цивільної безпеки.</p>
+      <div class="news-footer">
+        <span class="news-meta">07.05.2026</span>
+        <span class="news-arrow">→</span>
+      </div>
+    </a>
+    <a class="news-card" href="http://elint.com.ua/other/arhivnews.html" target="_blank">
+      <span class="news-category">Архів</span>
+      <h3 class="news-headline">Архів усіх новин ліцею</h3>
+      <p class="news-excerpt">Переглядайте повну хроніку подій та досягнень ліцею «Еліент» з 2002 року.</p>
+      <div class="news-footer">
+        <span class="news-meta">Архів</span>
+        <span class="news-arrow">→</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=900&auto=format&fit=crop&q=80" alt="Навчання" />
+    <div class="about-visual-overlay"></div>
+    <div class="about-visual-accent">
+      <div class="about-accent-card">
+        <div class="about-accent-num">30+</div>
+        <div class="about-accent-label">Років</div>
+      </div>
+      <div class="about-accent-card">
+        <div class="about-accent-num">I</div>
+        <div class="about-accent-label">Академічний рівень</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+      <div class="section-eyebrow" style="justify-content:flex-start">
+        <span style="margin:0;">Про ліцей</span>
+        <span style="display:inline-block;width:24px;height:1px;background:var(--gold);"></span>
+      </div>
+      <h2 class="section-title light">Спадщина<br>та майбутнє</h2>
+    </div>
+    <p class="about-text">
+      Ліцей «Еліент» — заклад загальної середньої освіти I–III ступенів академічного рівня у місті Запоріжжя. 
+      Від заснування ліцей здобув репутацію провідного навчального закладу регіону, що поєднує 
+      класичні академічні традиції з сучасними підходами до освіти.
+    </p>
+    <p class="about-text" style="margin-top:-1rem;">
+      Наші випускники вступають до провідних університетів України та зарубіжжя, 
+      здобувають перемоги на олімпіадах та стають лідерами у своїх галузях.
+    </p>
+    <div class="about-highlights">
+      <div class="about-highlight">
+        <div class="about-highlight-icon">🏅</div>
+        <div class="about-highlight-text">
+          <strong>Медалісти та олімпіадники</strong>
+          Щороку наші учні здобувають нагороди на регіональних та всеукраїнських олімпіадах і конкурсах.
+        </div>
+      </div>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">📚</div>
+        <div class="about-highlight-text">
+          <strong>Академічний рівень освіти</strong>
+          Поглиблене вивчення профільних дисциплін, підготовка до НМТ та вступу до університетів.
+        </div>
+      </div>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">🤝</div>
+        <div class="about-highlight-text">
+          <strong>Спільнота та традиції</strong>
+          Власні символіка, традиції, газета «Еліент», прес-центр та активна позашкільна діяльність.
+        </div>
+      </div>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">🧠</div>
+        <div class="about-highlight-text">
+          <strong>Психологічна підтримка</strong>
+          Кваліфікований психолог та служба підтримки для учнів та батьків.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="section-header">
+    <div class="section-eyebrow">Освітні напрями</div>
+    <h2 class="section-title">Що ми пропонуємо</h2>
+    <p class="section-desc">Різноманітні профілі та можливості для всебічного розвитку кожного учня</p>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-num">01</div>
+      <h3 class="program-title">Природничо-математичний профіль</h3>
+      <p class="program-desc">Поглиблене вивчення математики, фізики, хімії та біології. Підготовка до вступу на STEM-спеціальності.</p>
+      <span class="program-tag">10–11 клас</span>
+    </div>
+    <div class="program-card">
+      <div class="program-num">02</div>
+      <h3 class="program-title">Гуманітарний профіль</h3>
+      <p class="program-desc">Українська та іноземні мови, література, історія, суспільствознавство. Розвиток критичного мислення та риторики.</p>
+      <span class="program-tag">10–11 клас</span>
+    </div>
+    <div class="program-card">
+      <div class="program-num">03</div>
+      <h3 class="program-title">Інформаційні технології</h3>
+      <p class="program-desc">Програмування, алгоритміка, комп'ютерні науки та цифрові компетентності для сучасного світу.</p>
+      <span class="program-tag">10–11 клас</span>
+    </div>
+    <div class="program-card">
+      <div class="program-num">04</div>
+      <h3 class="program-title">Початкова школа (1–4 клас)</h3>
+      <p class="program-desc">Розвивальне навчання за НУШ. Формування базових компетентностей, любові до пізнання та творчого мислення.</p>
+      <span class="program-tag">1–4 клас</span>
+    </div>
+    <div class="program-card">
+      <div class="program-num">05</div>
+      <h3 class="program-title">Основна школа (5–9 клас)</h3>
+      <p class="program-desc">Всебічна загальноосвітня підготовка з можливістю допрофільного навчання та участі в олімпіадах.</p>
+      <span class="program-tag">5–9 клас</span>
+    </div>
+    <div class="program-card">
+      <div class="program-num">06</div>
+      <h3 class="program-title">Позашкільна діяльність</h3>
+      <p class="program-desc">Гуртки, конкурси, вікторини, проєкт «Вінтелект», спортивні змагання та культурні заходи.</p>
+      <span class="program-tag">1–11 клас</span>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission">
+  <div class="admission-bg"></div>
+  <div class="admission-grid">
+    <div class="admission-text">
+      <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+        <div class="section-eyebrow" style="justify-content:flex-start;">
+          <span>Вступна кампанія</span>
+          <span style="display:inline-block;width:24px;height:1px;background:var(--gold);"></span>
+        </div>
+        <h2 class="section-title light">Як вступити<br>до ліцею</h2>
+        <p class="section-desc light" style="margin:0.75rem 0 0; text-align:left;">Простий процес всту                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
